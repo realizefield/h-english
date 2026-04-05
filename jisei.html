@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>高校英語 時制マスター</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f0eff5;color:#1a1a1a;min-height:100vh;font-size:14px}
+:root{--blue:#1855a0;--blue-l:#e7effe;--green:#1a7a4a;--green-l:#e4f5ec;--red:#c0392b;--red-l:#fdecea;--amber:#a85c00;--amber-l:#fdf3e3;--purple:#6b3fa0;--purple-l:#f0eafc;--border:#d8d6e0;--card:#fff;--bg:#f0eff5;--sidebar:#1e2336;--sidebar-text:#b0b8cc}
+
+/* LAYOUT */
+.wrap{display:flex;min-height:100vh}
+.sidebar{width:210px;flex-shrink:0;background:var(--sidebar);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;display:flex;flex-direction:column}
+.sb-logo{padding:16px 14px 10px;border-bottom:1px solid #2e3450}
+.sb-logo h1{font-size:13px;font-weight:700;color:#fff;line-height:1.4}
+.sb-logo p{font-size:10px;color:#667;margin-top:2px}
+.sb-section{padding:10px 14px 2px;font-size:9px;color:#556;text-transform:uppercase;letter-spacing:.1em}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 14px;font-size:12px;cursor:pointer;color:var(--sidebar-text);border-left:3px solid transparent;transition:all .12s}
+.sb-item:hover{background:#2a3148;color:#dde}
+.sb-item.on{color:#7ab4ff;border-left-color:#7ab4ff;background:#1a2240}
+.sb-item .ico{width:18px;text-align:center;font-size:14px}
+.sb-badge{margin-left:auto;background:#3a4060;color:#aab;font-size:10px;padding:1px 7px;border-radius:10px;min-width:22px;text-align:center}
+.sb-badge.red{background:#6b1e1e;color:#f99}
+
+.main{margin-left:210px;padding:20px 24px;flex:1;max-width:900px}
+.page{display:none}.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border-radius:10px;border:1px solid var(--border);padding:18px 20px;margin-bottom:14px;position:relative}
+.card-title{font-size:14px;font-weight:700;margin-bottom:12px;color:#222;display:flex;align-items:center;gap:7px}
+.page-hd{margin-bottom:18px}
+.page-hd h2{font-size:19px;font-weight:700;margin-bottom:4px}
+.page-hd p{font-size:12px;color:#666;line-height:1.6}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}
+.tbl th{background:#f4f3f8;padding:7px 10px;text-align:left;font-weight:600;border-bottom:2px solid var(--border);font-size:11px;color:#444}
+.tbl td{padding:7px 10px;border-bottom:1px solid #ebebf0;line-height:1.6;vertical-align:top}
+.tbl td.en{font-weight:600;color:var(--blue)}
+.tbl tr:last-child td{border-bottom:none}
+
+/* RULE BOX */
+.rule{border-left:4px solid var(--blue);background:var(--blue-l);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:10px}
+.rule .rt{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.rule p{font-size:13px;line-height:1.7}
+.notice{border-left:4px solid var(--amber);background:var(--amber-l);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:10px;font-size:13px;line-height:1.7;color:#5a3200}
+
+/* EXAMPLE BOX */
+.ex-box{background:#f8f8fc;border:1px solid #e2e0ec;border-radius:7px;padding:9px 13px;margin-bottom:7px;display:flex;align-items:flex-start;gap:8px}
+.ex-box .ex-text{flex:1}
+.ex-box .en{font-weight:600;color:#1a3a70;line-height:1.6;font-size:13px}
+.ex-box .ja{font-size:12px;color:#555;margin-top:2px}
+.ex-box .wrong{color:var(--red);font-size:11px}
+
+/* SPEAK BUTTON */
+.spk{background:none;border:none;cursor:pointer;font-size:16px;padding:2px 4px;border-radius:4px;transition:background .1s;flex-shrink:0;margin-top:2px}
+.spk:hover{background:#e0e8ff}
+.spk.playing{animation:pulse .6s infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.4}}
+
+/* TOOLTIP VOCAB */
+.vocab-wrap{position:relative;display:inline}
+.vocab{border-bottom:1px dotted var(--blue);cursor:pointer;color:inherit;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;font-size:inherit;font-weight:inherit;padding:0}
+.vocab:hover{background:#ddeeff;border-radius:2px}
+.tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:8px;padding:9px 12px;min-width:180px;max-width:240px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:1000;display:none;font-size:12px}
+.tooltip.show{display:block}
+.tooltip .tw{font-weight:700;font-size:13px;color:var(--blue);margin-bottom:2px}
+.tooltip .tm{color:#444;margin-bottom:6px;line-height:1.5}
+.tooltip .tt-btns{display:flex;gap:5px}
+.tooltip .tt-btn{font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:5px;cursor:pointer;background:#f5f5f8;color:#333}
+.tooltip .tt-btn:hover{background:#e8eaff}
+.tooltip .tt-btn.save-done{background:#e4f5ec;color:var(--green);border-color:#b8e0c8}
+
+/* QUIZ */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.q-card.correct{border-color:var(--green);background:var(--green-l)}
+.q-card.wrong{border-color:var(--red);background:var(--red-l)}
+.q-num{font-size:10px;color:#888;margin-bottom:5px}
+.q-text{font-size:13.5px;line-height:1.7;margin-bottom:5px;font-weight:600}
+.q-ja{font-size:12px;color:#666;margin-bottom:10px}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q-opt{padding:8px 11px;font-size:12px;border:1px solid var(--border);background:#fff;border-radius:7px;cursor:pointer;text-align:left;transition:all .1s;color:#222;font-family:inherit}
+.q-opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.q-opt.ok{background:#1a7a4a;border-color:#1a7a4a;color:#fff}
+.q-opt.ng{background:#c0392b;border-color:#c0392b;color:#fff}
+.q-opt.show-ok{background:#1a7a4a;border-color:#1a7a4a;color:#fff}
+.q-opt:disabled{cursor:default}
+.q-exp{margin-top:9px;padding:8px 11px;background:#f4f3f8;border-radius:6px;font-size:12px;color:#444;line-height:1.6;display:none}
+.q-exp.show{display:block}
+.q-src{font-size:10px;color:#999;margin-top:4px}
+
+/* SCORE */
+.score-bar{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.score-num{font-size:22px;font-weight:700;color:var(--blue)}
+.score-label{font-size:11px;color:#888}
+
+/* UNIT TABLE (成績管理) */
+.unit-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f0eff5;font-size:12.5px}
+.unit-row:last-child{border-bottom:none}
+.unit-name{flex:1;font-weight:500}
+.rank-btn{padding:3px 10px;border-radius:5px;font-size:11px;font-weight:700;border:2px solid transparent;cursor:pointer;transition:all .12s;min-width:34px;text-align:center}
+.rank-btn.A{background:#e4f5ec;color:var(--green);border-color:var(--green)}
+.rank-btn.B{background:var(--amber-l);color:var(--amber);border-color:var(--amber)}
+.rank-btn.C{background:var(--red-l);color:var(--red);border-color:var(--red)}
+.rank-btn.unset{background:#f0eff5;color:#999;border-color:#d0cfe0}
+.rank-btn:hover{opacity:.8}
+.rank-legend{display:flex;gap:14px;font-size:11px;margin-bottom:10px;flex-wrap:wrap}
+.rank-legend span{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:5px;border:1px solid}
+.rank-A{background:#e4f5ec;color:var(--green);border-color:var(--green)}
+.rank-B{background:var(--amber-l);color:var(--amber);border-color:var(--amber)}
+.rank-C{background:var(--red-l);color:var(--red);border-color:var(--red)}
+
+/* VOCAB SECTION */
+.vocab-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.v-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px}
+.v-card .ven{font-weight:700;color:var(--blue);font-size:13px;margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.v-card .vmn{color:#555;margin-bottom:5px}
+.v-card .vbtns{display:flex;gap:4px}
+.v-card .v-del{font-size:10px;padding:2px 6px;border:1px solid #e0cece;background:#fdecea;color:var(--red);border-radius:4px;cursor:pointer}
+.v-card .v-del:hover{background:#fbd5d5}
+
+/* FLASHCARD */
+.fc-wrap{perspective:600px;margin:16px auto;max-width:400px}
+.fc{width:100%;min-height:160px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;top:0;left:0;width:100%;min-height:160px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.fc-front{background:var(--blue);color:#fff}
+.fc-back{background:var(--green);color:#fff;transform:rotateY(180deg)}
+.fc-front .fc-word{font-size:28px;font-weight:700;margin-bottom:8px}
+.fc-front .fc-hint{font-size:11px;opacity:.7}
+.fc-back .fc-meaning{font-size:20px;font-weight:700;margin-bottom:6px}
+.fc-back .fc-en{font-size:13px;opacity:.85}
+.fc-controls{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.fc-btn{padding:7px 18px;font-size:12px;border:1px solid var(--border);background:#fff;border-radius:7px;cursor:pointer;font-family:inherit}
+.fc-btn:hover{background:#f0f0f8}
+.fc-btn.ok{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.fc-btn.ok:hover{background:#c8edda}
+.fc-progress{font-size:11px;color:#888;text-align:center;margin-bottom:6px}
+
+/* SECTION DIV */
+.sdiv{font-size:14px;font-weight:700;margin:16px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--blue-l);color:#2244aa}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:6px 14px;font-size:12px;border:1px solid var(--border);background:#f4f3f8;border-radius:6px;cursor:pointer;color:#555;font-family:inherit;transition:all .12s}
+.tab:hover{background:#e8e6f5}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* SPEAK CONTROLS */
+.audio-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f0eff5;border-radius:7px;margin-bottom:10px}
+.audio-bar label{font-size:11px;color:#666}
+.audio-bar select,.audio-bar input{font-size:11px;border:1px solid var(--border);border-radius:4px;padding:2px 5px;background:#fff;font-family:inherit}
+.audio-bar input[type=range]{width:80px}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:40px 20px;color:#999}
+.empty .ei{font-size:40px;margin-bottom:8px}
+.empty p{font-size:13px}
+
+/* BTN */
+.btn{padding:7px 16px;font-size:12px;border-radius:7px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:inherit;transition:all .1s;color:#333}
+.btn:hover{background:#f0eef8}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary:hover{background:#1044a0}
+.btn.sm{padding:4px 10px;font-size:11px}
+.btn.danger{border-color:#c0392b;color:#c0392b}
+.btn.danger:hover{background:#fdecea}
+.btn-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+
+/* RESPONSIVE */
+@media(max-width:700px){.sidebar{width:170px}.main{margin-left:170px;padding:12px}.q-opts{grid-template-columns:1fr}}
+
+/* DRILL (inline exercises) */
+.ex-drill-box{background:#fafafe;border:1.5px solid #dde0f5;border-radius:9px;padding:14px 16px;margin-top:14px}
+.drill-title{font-size:12.5px;font-weight:700;color:#2244aa;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e0e4f0}
+.drill-item{margin-bottom:12px;font-size:13px;line-height:1.8}
+.drill-item .d-num{font-weight:700;color:#555;margin-right:4px}
+.drill-item .d-ja{color:#444;margin-bottom:4px}
+.drill-item .d-en{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.d-input{border:none;border-bottom:2px solid var(--blue);background:#e8f0ff;border-radius:3px 3px 0 0;padding:2px 8px;font-size:13px;font-family:inherit;min-width:120px;outline:none;color:#1a1a1a}
+.d-input:focus{background:#d0e4ff}
+.d-input.ok{border-bottom-color:var(--green);background:#d4f0e0;color:var(--green)}
+.d-input.ng{border-bottom-color:var(--red);background:#fde0de;color:var(--red)}
+.d-hint{font-size:11px;color:var(--green);margin-left:6px;display:none}
+.d-hint.show{display:inline}
+.d-exp{font-size:11px;color:#666;margin-top:3px;padding-left:4px;display:none}
+.d-exp.show{display:block}
+.drill-controls{margin-top:10px;display:flex;gap:6px}
+.d-select{font-size:13px;padding:3px 8px;border:1px solid var(--border);border-radius:5px;font-family:inherit;background:#fff}
+.d-select.ok{border-color:var(--green);background:#d4f0e0;color:var(--green)}
+.d-select.ng{border-color:var(--red);background:#fde0de;color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <h1>⏱ 時制マスター</h1>
+    <p>高校英語文法プログラム</p>
+  </div>
+  <div class="sb-section">学習内容</div>
+  <div class="sb-item on" onclick="nav('overview')"><span class="ico">🗺</span>全体像・単元表</div>
+  <div class="sb-item" onclick="nav('l1')"><span class="ico">📌</span>現在時制</div>
+  <div class="sb-item" onclick="nav('l2')"><span class="ico">🔮</span>未来表現</div>
+  <div class="sb-item" onclick="nav('l3')"><span class="ico">▶</span>進行形</div>
+  <div class="sb-item" onclick="nav('l4')"><span class="ico">✅</span>完了形</div>
+  <div class="sb-item" onclick="nav('l5')"><span class="ico">🔗</span>時制の一致</div>
+  <div class="sb-section">練習</div>
+  <div class="sb-item" onclick="nav('quiz')"><span class="ico">📝</span>練習問題</div>
+  <div class="sb-section">単語帳</div>
+  <div class="sb-item" onclick="nav('vocab')"><span class="ico">📖</span>保存単語 <span class="sb-badge red" id="vocab-badge">0</span></div>
+  <div class="sb-item" onclick="nav('flashcard')"><span class="ico">🃏</span>フラッシュカード</div>
+  <div class="sb-item" onclick="nav('wordquiz')"><span class="ico">🎯</span>単語クイズ</div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ===== OVERVIEW ===== -->
+<div id="p-overview" class="page active">
+  <div class="page-hd">
+    <h2>🗺 全体像・単元管理表</h2>
+    <p>各単元の理解度をA・B・Cでチェックしましょう。<br>★ 例文の🔊ボタンで英語音声が聞けます。単語にカーソルを当てると意味と保存ボタンが表示されます。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 単元別 習熟度チェック表</div>
+    <div class="rank-legend">
+      <span class="rank-A">A マスター済み</span>
+      <span class="rank-B">B 復習が必要</span>
+      <span class="rank-C">C 特に要注意</span>
+      <span style="background:#f0eff5;color:#999;border:1px solid #d0cfe0;padding:3px 8px;border-radius:5px;font-size:11px;">― 未チェック</span>
+    </div>
+    <div id="unit-table"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱ 時制の全体マップ</div>
+    <table class="tbl">
+      <tr><th>グループ</th><th>時制</th><th>形</th><th>主な用途</th></tr>
+      <tr><td rowspan="3">基本時制</td><td>現在形</td><td class="en">do/does</td><td>習慣・真理・副詞節中の未来</td></tr>
+      <tr><td>過去形</td><td class="en">did</td><td>過去の状態・動作・習慣</td></tr>
+      <tr><td>未来表現</td><td class="en">will / be going to</td><td>予測・予定・意志</td></tr>
+      <tr><td rowspan="3">進行形</td><td>現在進行形</td><td class="en">am/is/are -ing</td><td>今進行中・変化・近い未来の予定</td></tr>
+      <tr><td>過去進行形</td><td class="en">was/were -ing</td><td>過去のある時点で進行中</td></tr>
+      <tr><td>未来進行形</td><td class="en">will be -ing</td><td>未来のある時点で進行中</td></tr>
+      <tr><td rowspan="3">完了形</td><td>現在完了</td><td class="en">have/has + p.p.</td><td>完了・継続・経験</td></tr>
+      <tr><td>過去完了</td><td class="en">had + p.p.</td><td>過去のある時点以前の完了・継続</td></tr>
+      <tr><td>未来完了</td><td class="en">will have + p.p.</td><td>未来のある時点での完了</td></tr>
+      <tr><td>特別</td><td>時制の一致</td><td>主節過去→従属節も過去</td><td>例外：真理・習慣・ことわざ</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== LESSON 1: 現在時制 ===== -->
+<div id="p-l1" class="page">
+  <div class="page-hd">
+    <h2>📌 現在時制</h2>
+    <p>現在形は「今の一瞬」だけでなく習慣・真理・幅のある現在を表します。<br>🔊 ボタンで音声再生 ／ 青い単語にカーソルで意味表示・保存</p>
+  </div>
+
+  <!-- ① 現在形の3用法 -->
+  <div class="card">
+    <div class="card-title">① 現在形の3用法</div>
+
+    <div class="rule" style="margin-bottom:14px">
+      <div class="rt">🔑 現在形のイメージ</div>
+      <p>現在形は「今この瞬間だけ」を表すわけではありません。<br>
+      たとえば <strong>I live in Kumamoto.</strong>（私は熊本に住んでいます）という文は、昨日も明日も熊本に住んでいる、という<strong>幅のある現在</strong>を表します。</p>
+    </div>
+
+    <div class="sdiv">用法 ① 現在の状態・事実</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      be動詞や <strong>have（持っている）</strong>・<strong>resemble（似ている）</strong>・<strong>belong（所属する）</strong> など<strong>状態を表す動詞</strong>は、現在形で「〜である・〜している」という意味を表します。過去や未来を含む幅のある時を表します。
+    </p>
+    <div class="ex-box" id="ex-l1-1"></div>
+
+    <div class="sdiv">用法 ② 現在の習慣的動作</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      「いつも〜している」「よく〜する」のように<strong>現在習慣的に行われている動作</strong>も現在形で表します。<br>
+      <strong>usually（たいてい）・always（いつも）・often（よく）・every day（毎日）</strong> などの副詞と一緒に使われることが多いです。
+    </p>
+    <div class="ex-box" id="ex-l1-2"></div>
+
+    <div class="sdiv">用法 ③ 一般的事実・不変の真理</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      過去・現在・未来を通じて<strong>真実であると考えられること</strong>を一般的に述べる場合も現在形を使います。科学的事実やことわざなどが代表例です。
+    </p>
+    <div class="ex-box" id="ex-l1-3"></div>
+
+    <div class="notice" style="margin-bottom:12px">
+      💡 <strong>補足：現在形で未来を表す2パターン</strong><br>
+      <span style="display:block;margin-top:5px">① 時刻表・公の行事など<strong>確定的な予定</strong> → 現在形で未来を表せる<br>
+      &emsp;例: <span style="font-weight:700">Our flight leaves at 11:45.</span>（飛行機は11:45に出発します）<button class="spk" onclick="speak('Our flight leaves at eleven forty-five.',this)" style="background:var(--amber);color:#fff;border:none;padding:2px 8px;border-radius:10px;font-size:11px;cursor:pointer;margin-left:5px">🔊</button></span>
+      <span style="display:block;margin-top:4px">② 時・条件の<strong>副詞節</strong>の中では未来でも現在形 →「② 時・条件の副詞節」で詳しく学習</span>
+    </div>
+
+    <table class="tbl">
+      <tr><th>用法</th><th>例文</th><th>訳</th></tr>
+      <tr><td><strong>① 現在の状態・事実</strong></td><td><div class="ex-inline" id="ex-l1-1-tbl"></div></td><td>サッカー部に入っています。</td></tr>
+      <tr><td><strong>② 習慣的動作</strong><br><small>usually, always, often などと共に</small></td><td><div class="ex-inline" id="ex-l1-2-tbl"></div></td><td>毎朝自転車で通学します。</td></tr>
+      <tr><td><strong>③ 不変の真理・一般的事実</strong><br><small>過去・現在・未来を通じて真実なこと</small></td><td><div class="ex-inline" id="ex-l1-3-tbl"></div></td><td>地球は太陽の周りを回る。</td></tr>
+    </table>
+
+    <!-- 練習問題①-A -->
+    <div class="ex-drill-box" id="drill-1a">
+      <div class="drill-title">✏️ 練習①-A　( )内に適切な動詞の形を入れなさい。</div>
+      <div class="drill-q" id="d1a-qs"></div>
+      <div class="drill-controls">
+        <button class="btn primary sm" onclick="checkDrill('drill-1a')">答え合わせ</button>
+        <button class="btn sm" onclick="resetDrill('drill-1a')">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 時・条件の副詞節 -->
+  <div class="card">
+    <div class="card-title">② 【重要】時・条件の副詞節と未来形</div>
+
+    <div class="rule">
+      <div class="rt">🔑 核心ルール</div>
+      <p><strong>時・条件を表す副詞節</strong>の中では、未来のことでも<strong>現在形</strong>を使う。</p>
+      <p style="margin-top:6px;font-size:12px;color:#1a3a70">※ 理由：主節の内容がすでに未来を表しているので、従属節でも重複してwillを使う必要がないと考えられるから。</p>
+    </div>
+
+    <div class="sdiv">副詞節とは</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:10px">「節（せつ）」とは、<strong>主語＋動詞</strong>を含みまとまった意味をなすもので、副詞のようにもう一方の主節を修飾するものです。</p>
+
+    <div style="background:#f0f4fc;border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:13px">
+      <div style="margin-bottom:6px">【例】
+        <span style="border-bottom:2px solid #c0392b;font-weight:700">If it <span style="background:#ffe0e0;border-radius:3px;padding:1px 4px">is</span> fine tomorrow</span>　,　
+        <span style="border-bottom:2px solid var(--blue);font-weight:700">I will go out.</span>
+        <button class="spk" onclick="speak('If it is fine tomorrow, I will go out.',this)" style="margin-left:8px">🔊</button>
+      </div>
+      <div style="display:flex;gap:60px;font-size:11px;color:#555;margin-top:4px;padding-left:4px">
+        <span>↑ <span style="color:#c0392b;font-weight:600">副詞節（従属節）</span>：現在形 is ✅</span>
+        <span>↑ <span style="color:var(--blue);font-weight:600">主節</span>：will go out（未来）</span>
+      </div>
+      <div style="margin-top:8px;color:#444">晴れならば、外出しよう。</div>
+    </div>
+
+    <div class="sdiv">【例題】次の英文の誤りを正しなさい。</div>
+    <table class="tbl">
+      <tr><th style="width:32px">No.</th><th>誤った英文</th><th>正しい英文（副詞節に注目）</th></tr>
+      <tr>
+        <td>(1)</td>
+        <td><span style="color:#c0392b">If it <u>will rain</u> tomorrow, we won't go there.</span><button class="spk" onclick="speak('If it rains tomorrow, we won\'t go there.',this)">🔊</button></td>
+        <td>もし明日雨が降るならば、私たちはそこへ行きません。<br>
+          <strong>→ If it <span style="background:#ffe0b0;padding:1px 5px;border-radius:3px">rains</span> tomorrow, we won't go there.</strong></td>
+      </tr>
+      <tr>
+        <td>(2)</td>
+        <td><span style="color:#c0392b">Please tell me, when she <u>will come</u>.</span><button class="spk" onclick="speak('Please tell me when she comes.',this)">🔊</button></td>
+        <td>彼女が帰ってきたら、私に教えてください。<br>
+          <strong>→ Please tell me, when she <span style="background:#ffe0b0;padding:1px 5px;border-radius:3px">comes</span>.</strong></td>
+      </tr>
+      <tr>
+        <td>(3)</td>
+        <td><span style="color:#c0392b">I will wait him till he <u>will come</u> here.</span><button class="spk" onclick="speak('I will wait till he comes here.',this)">🔊</button></td>
+        <td>私は彼がここに来るまで待ちます。（till ティル＝〜まで）<br>
+          <strong>→ I will wait him till he <span style="background:#ffe0b0;padding:1px 5px;border-radius:3px">comes</span> here.</strong></td>
+      </tr>
+      <tr>
+        <td>(4)</td>
+        <td><span style="color:#c0392b">I will call you as soon as I <u>will know</u>.</span><button class="spk" onclick="speak('I will call you as soon as I know.',this)">🔊</button></td>
+        <td>わかり次第お電話します。（as soon as＝〜するとすぐに）<br>
+          <strong>→ I will call you as soon as I <span style="background:#ffe0b0;padding:1px 5px;border-radius:3px">know</span>.</strong></td>
+      </tr>
+    </table>
+
+    <div class="sdiv">【重要】時・条件の副詞節をつくる接続詞（if・when 以外）</div>
+    <table class="tbl">
+      <tr><th>接続詞</th><th>意味</th><th>例文（全文）</th><th>音声</th></tr>
+      <tr>
+        <td><strong>before</strong></td><td>〜の前に</td>
+        <td>暗くなる前に早く帰りなさい。<br><strong>Come home <u>before it gets dark</u>.</strong></td>
+        <td><button class="spk" onclick="speak('Come home before it gets dark.',this)">🔊</button></td>
+      </tr>
+      <tr>
+        <td><strong>after</strong></td><td>〜の後で</td>
+        <td>昼食を終えたのち出かけます。<br><strong>I will go out <u>after I finish lunch</u>.</strong></td>
+        <td><button class="spk" onclick="speak('I will go out after I finish lunch.',this)">🔊</button></td>
+      </tr>
+      <tr>
+        <td><strong>unless</strong></td><td>もし〜でなければ<br>（= if … not）</td>
+        <td>雨が降らない限り外出するつもりです。<br><strong>I'll go out <u>unless it rains</u>.</strong><br><small>= I'll go out if it does not rain.</small></td>
+        <td><button class="spk" onclick="speak('I will go out unless it rains.',this)">🔊</button></td>
+      </tr>
+      <tr>
+        <td><strong>until / till</strong></td><td>〜するまで</td>
+        <td>信号が青になるまで待ちなさい。<br><strong>Wait <u>until the light turns green</u>.</strong></td>
+        <td><button class="spk" onclick="speak('Wait until the light turns green.',this)">🔊</button></td>
+      </tr>
+      <tr>
+        <td><strong>as soon as</strong></td><td>〜するとすぐに</td>
+        <td>彼が来たらすぐに始めよう。<br><strong><u>As soon as she comes</u>, we will begin.</strong></td>
+        <td><button class="spk" onclick="speak('As soon as she comes, we will begin.',this)">🔊</button></td>
+      </tr>
+    </table>
+
+    <!-- 練習問題②-A 誤文訂正 -->
+    <div class="ex-drill-box" id="drill-2a">
+      <div class="drill-title">✏️ 練習②-A　次の英文の誤りを正し、書き直しなさい。</div>
+      <div class="drill-q" id="d2a-qs"></div>
+      <div class="drill-controls">
+        <button class="btn primary sm" onclick="checkDrill('drill-2a')">答え合わせ</button>
+        <button class="btn sm" onclick="resetDrill('drill-2a')">リセット</button>
+      </div>
+    </div>
+
+    <!-- 練習問題②-B 語句整序 -->
+    <div class="ex-drill-box" id="drill-2b">
+      <div class="drill-title">✏️ 練習②-B　{ }内の語句を並べ替えて英文を完成しなさい。（不要な語が1つあります）</div>
+      <div class="drill-q" id="d2b-qs"></div>
+      <div class="drill-controls">
+        <button class="btn primary sm" onclick="checkDrill('drill-2b')">答え合わせ</button>
+        <button class="btn sm" onclick="resetDrill('drill-2b')">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 名詞節 vs 副詞節 -->
+  <div class="card">
+    <div class="card-title">③ 名詞節と副詞節を区別しよう！</div>
+
+    <div class="notice" style="margin-bottom:12px">
+      ⚠️ <strong>when / if が名詞節を導く場合は、未来のことはwillをそのまま使う！</strong>
+    </div>
+
+    <table class="tbl">
+      <tr><th style="width:80px">節の種類</th><th>働き</th><th>未来の扱い</th><th>例文（全文）</th></tr>
+      <tr style="background:#fff5f5">
+        <td><strong style="color:var(--green)">副詞節</strong></td>
+        <td>主節を修飾する<br><small>（場所・時・条件など）</small></td>
+        <td><strong style="color:var(--green)">現在形を使う ✅</strong></td>
+        <td>
+          I'll give him your message <strong><u>when he comes</u></strong>.<button class="spk" onclick="speak('I will give him your message when he comes.',this)">🔊</button><br>
+          <small>（彼が来たら伝言を伝えます）→ when 以下は副詞節（目的語ではない）</small>
+        </td>
+      </tr>
+      <tr style="background:#f0f8ff">
+        <td><strong style="color:var(--blue)">名詞節</strong></td>
+        <td>目的語・主語など<br><small>（文の一部として機能）</small></td>
+        <td><strong style="color:var(--blue)">will を使う ✅</strong></td>
+        <td>
+          I don't know <strong><u>when he will come</u></strong>.<button class="spk" onclick="speak('I don\'t know when he will come.',this)">🔊</button><br>
+          <small>（いつ彼が来るか知らない）→ when 以下は目的語 = 名詞節</small>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sdiv">接続詞 if（whether）「〜かどうか」に注意！</div>
+    <div class="rule" style="border-left-color:var(--amber);background:var(--amber-l)">
+      <div class="rt" style="color:var(--amber)">⚠️ if の2つの意味を区別する</div>
+      <table style="width:100%;font-size:12.5px;margin-top:4px;border-collapse:collapse">
+        <tr>
+          <td style="padding:5px 10px;font-weight:700;width:50%">if ＝「もし〜ならば」（条件）→ 副詞節</td>
+          <td style="padding:5px 10px;font-weight:700">if ＝「〜かどうか」（whether）→ 名詞節</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,.5)">
+          <td style="padding:5px 10px">未来のことでも<strong>現在形</strong><br>
+            If it <strong>rains</strong> tomorrow, …<button class="spk" onclick="speak('If it rains tomorrow, we will go by taxi.',this)">🔊</button></td>
+          <td style="padding:5px 10px"><strong>will</strong> をそのまま使う<br>
+            I can't tell if it <strong>will rain</strong> tomorrow.<button class="spk" onclick="speak('I cannot tell if it will rain tomorrow.',this)">🔊</button><br>
+            <small>（明日雨が降るかどうかわからない）</small>
+          </td>
+        </tr>
+      </table>
+    </div>
+    <p style="font-size:13px;margin:8px 0 4px">I wonder（ワンダー）＝〜かどうかわからない、という意味でも使います：</p>
+    <div style="background:#f8f8fc;border-radius:7px;padding:9px 13px;font-size:13px;margin-bottom:12px">
+      I wonder <strong>if it will rain tomorrow</strong>. <button class="spk" onclick="speak('I wonder if it will rain tomorrow.',this)">🔊</button>
+      <span style="color:#666;margin-left:8px">（明日雨が降るかどうか気になる）→ if 以下は名詞節 → will使用OK</span>
+    </div>
+
+    <!-- 練習問題③ 選択問題 -->
+    <div class="ex-drill-box" id="drill-3a">
+      <div class="drill-title">✏️ 練習③　( )に入る適切な語を選びなさい。</div>
+      <div class="drill-q" id="d3a-qs"></div>
+      <div class="drill-controls">
+        <button class="btn primary sm" onclick="checkDrill('drill-3a')">答え合わせ</button>
+        <button class="btn sm" onclick="resetDrill('drill-3a')">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn primary" onclick="nav('quiz');setQuizFilter('l1')">📝 入試問題で腕試し</button>
+  </div>
+</div>
+
+<!-- ===== LESSON 2: 未来表現 ===== -->
+<div id="p-l2" class="page">
+  <div class="page-hd"><h2>🔮 未来表現</h2>
+  <p>英語には「未来形」という動詞変化はありません。will / be going to / 現在形 / 現在進行形などで表します。</p></div>
+
+  <div class="card">
+    <div class="card-title">未来を表す6つの表現</div>
+    <table class="tbl">
+      <tr><th>表現</th><th>意味・用途</th><th>例文</th></tr>
+      <tr><td><strong>will + 原形</strong><br><small>単純未来</small></td><td>予測・自然の成り行き</td><td><div id="ex-l2-1"></div></td></tr>
+      <tr><td><strong>will + 原形</strong><br><small>意志未来</small></td><td>その場で決めた意志</td><td><div id="ex-l2-2"></div></td></tr>
+      <tr><td><strong>be going to</strong></td><td>事前の計画・予定</td><td><div id="ex-l2-3"></div></td></tr>
+      <tr><td><strong>現在形</strong></td><td>公の行事・時刻表</td><td><div id="ex-l2-4"></div></td></tr>
+      <tr><td><strong>現在進行形</strong></td><td>近い未来の個人的予定</td><td><div id="ex-l2-5"></div></td></tr>
+      <tr><td><strong>be about to</strong></td><td>今にも〜しようとしている</td><td><div id="ex-l2-6"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">will / shall の特別用法</div>
+    <table class="tbl">
+      <tr><th>表現</th><th>意味</th><th>例文</th></tr>
+      <tr><td>Will you 〜?</td><td>〜してくれませんか（依頼）</td><td><div id="ex-l2-7"></div></td></tr>
+      <tr><td>Shall I 〜?</td><td>〜しましょうか（申し出）</td><td><div id="ex-l2-8"></div></td></tr>
+      <tr><td>Shall we 〜?</td><td>一緒に〜しませんか（提案）</td><td><div id="ex-l2-9"></div></td></tr>
+      <tr><td>won't（固執）</td><td>どうしても〜しない</td><td><div id="ex-l2-10"></div></td></tr>
+      <tr><td>will（傾向）</td><td>〜するものだ</td><td><div id="ex-l2-11"></div></td></tr>
+    </table>
+  </div>
+  <div class="btn-row"><button class="btn primary" onclick="nav('quiz');setQuizFilter('l2')">📝 この節の練習問題へ</button></div>
+</div>
+
+<!-- ===== LESSON 3: 進行形 ===== -->
+<div id="p-l3" class="page">
+  <div class="page-hd"><h2>▶ 進行形</h2>
+  <p>進行形は動作の「継続・進行」を表します。ただし進行形にできない動詞があります。</p></div>
+
+  <div class="card">
+    <div class="card-title">現在・過去・未来進行形</div>
+    <table class="tbl">
+      <tr><th>時制</th><th>形</th><th>例文</th></tr>
+      <tr><td>現在進行形</td><td class="en">am/is/are -ing</td><td><div id="ex-l3-1"></div></td></tr>
+      <tr><td>過去進行形</td><td class="en">was/were -ing</td><td><div id="ex-l3-2"></div></td></tr>
+      <tr><td>未来進行形</td><td class="en">will be -ing</td><td><div id="ex-l3-3"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">現在進行形の特別用法</div>
+    <div id="ex-l3-4"></div>
+    <div id="ex-l3-5"></div>
+    <div id="ex-l3-6"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ 進行形にできない動詞</div>
+    <div class="notice">状態・知覚・心理を表す動詞は進行形にできません！</div>
+    <table class="tbl">
+      <tr><th>種類</th><th>動詞</th></tr>
+      <tr><td>継続的状態</td><td>belong（所属する）, remain（〜のままでいる）, seem（〜に見える）, resemble（似ている）, contain（含む）, possess / own / have（持つ）</td></tr>
+      <tr><td>無意識的知覚</td><td>see（見える）, hear（聞こえる）, feel（感じる）, smell（においがする）, taste（の味がする）</td></tr>
+      <tr><td>心理状態</td><td>know（知っている）, like（好きだ）, hate（ひどく嫌う）, believe（信じる）, want（望む）, understand（理解する）</td></tr>
+    </table>
+    <div class="notice" style="margin-top:8px">⭕ ただし <strong>look at / watch / listen to / taste（味見する）/ feel</strong> は意識的動作なので進行形OK！
+    <div id="ex-l3-7"></div></div>
+  </div>
+  <div class="btn-row"><button class="btn primary" onclick="nav('quiz');setQuizFilter('l3')">📝 この節の練習問題へ</button></div>
+</div>
+
+<!-- ===== LESSON 4: 完了形 ===== -->
+<div id="p-l4" class="page">
+  <div class="page-hd"><h2>✅ 完了形</h2>
+  <p>have/has + 過去分詞で「過去から現在への繋がり」を表します。3つの用法があります。</p></div>
+
+  <div class="card">
+    <div class="card-title">現在完了の3用法</div>
+    <table class="tbl">
+      <tr><th>用法</th><th>意味</th><th>キーワード</th><th>例文</th></tr>
+      <tr><td>完了</td><td>〜してしまった</td><td>just, already, yet</td><td><div id="ex-l4-1"></div></td></tr>
+      <tr><td>継続</td><td>ずっと〜している</td><td>for, since, how long</td><td><div id="ex-l4-2"></div></td></tr>
+      <tr><td>経験</td><td>〜したことがある</td><td>ever, never, once, twice</td><td><div id="ex-l4-3"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">already / yet の使い分け</div>
+    <table class="tbl">
+      <tr><th>文</th><th>語</th><th>意味</th><th>置く場所</th></tr>
+      <tr><td>肯定文</td><td>already</td><td>すでに〜</td><td>一般動詞の前・be動詞の後</td></tr>
+      <tr><td>疑問文</td><td>yet</td><td>もう〜ですか</td><td>文末</td></tr>
+      <tr><td>否定文</td><td>yet</td><td>まだ〜ない</td><td>文末</td></tr>
+    </table>
+    <div id="ex-l4-4"></div>
+    <div id="ex-l4-5"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">for / since の使い分け</div>
+    <div id="ex-l4-6"></div>
+    <div id="ex-l4-7"></div>
+    <table class="tbl" style="margin-top:8px">
+      <tr><th>語</th><th>後ろに来るもの</th><th>例</th></tr>
+      <tr><td>for</td><td>期間を表す語句</td><td>for ten years, for a long time</td></tr>
+      <tr><td>since</td><td>過去の時点を表す語句・節</td><td>since 1990, since I was young</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">have been to vs have gone to</div>
+    <table class="tbl">
+      <tr><th>表現</th><th>意味</th><th>例文</th></tr>
+      <tr><td class="en">have been to 〜</td><td>①〜に行ってきたところだ（完了）<br>②〜に行ったことがある（経験）</td><td><div id="ex-l4-8"></div></td></tr>
+      <tr><td class="en">have gone to 〜</td><td>〜に行ってしまった（今はいない）</td><td><div id="ex-l4-9"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">過去完了形 (had + p.p.)</div>
+    <div class="rule"><div class="rt">大過去</div>
+    <p>過去のある時点より<strong>さらに前</strong>の出来事を had + p.p. で表す。</p></div>
+    <div id="ex-l4-10"></div>
+    <div id="ex-l4-11"></div>
+  </div>
+  <div class="btn-row"><button class="btn primary" onclick="nav('quiz');setQuizFilter('l4')">📝 この節の練習問題へ</button></div>
+</div>
+
+<!-- ===== LESSON 5: 時制の一致 ===== -->
+<div id="p-l5" class="page">
+  <div class="page-hd"><h2>🔗 時制の一致</h2>
+  <p>主節の動詞が過去形のとき、従属節の動詞も過去の形にそろえるルールです。</p></div>
+
+  <div class="card">
+    <div class="card-title">時制の一致 基本パターン</div>
+    <table class="tbl">
+      <tr><th>主節（現在）</th><th>→ 主節（過去）に変えると</th></tr>
+      <tr><td><div id="ex-l5-1a"></div></td><td><div id="ex-l5-1b"></div></td></tr>
+      <tr><td><div id="ex-l5-2a"></div></td><td><div id="ex-l5-2b"></div></td></tr>
+      <tr><td><div id="ex-l5-3a"></div></td><td><div id="ex-l5-3b"></div></td></tr>
+      <tr><td><div id="ex-l5-4a"></div></td><td><div id="ex-l5-4b"></div></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚠️ 時制の一致を受けない例外</div>
+
+    <div class="rule" style="border-left-color:var(--amber);background:var(--amber-l);margin-bottom:14px">
+      <div class="rt" style="color:var(--amber)">❗ なぜ例外があるのか</div>
+      <p>時制の一致とは「主節が過去なら従属節も過去にそろえる」ルールです。<br>
+      しかし、<strong>今も変わらず真実である内容</strong>（習慣・真理・ことわざ・歴史的事実）は、過去に言っていた時点でもすでに現在のこと・普遍のことだったため、現在形のままにします。</p>
+    </div>
+
+    <div class="sdiv">① 現在も続く習慣 → 現在形のまま</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      「毎週日曜にテニスをする」という習慣は、過去に言った時点でも今も変わらず続いています。そのため従属節は現在形のままにします。
+    </p>
+    <div class="ex-box" id="ex-l5-e1"></div>
+
+    <div class="sdiv">② 不変の真理 → 現在形のまま</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      科学的事実など過去・現在・未来を通じて変わらない真実は、主節がいつ言ったかに関係なく現在形を使います。
+    </p>
+    <div class="ex-box" id="ex-l5-e2"></div>
+
+    <div class="sdiv">③ ことわざ → 現在形のまま</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      「時は金なり」「百聞は一見にしかず」など、ことわざは普遍的な真理を表すため現在形のままにします。
+    </p>
+    <div class="ex-box" id="ex-l5-e3"></div>
+
+    <div class="sdiv">④ 歴史的事実 → 過去形のまま</div>
+    <p style="font-size:13px;line-height:1.8;margin-bottom:8px">
+      歴史上の特定の出来事は「いつ起きたか」が固定された事実です。過去の時点で過去に起きたことなので、時制の一致を受けずに<strong>過去形のまま</strong>にします。
+    </p>
+    <div class="ex-box" id="ex-l5-e4"></div>
+
+    <table class="tbl" style="margin-top:12px">
+      <tr><th>例外の種類</th><th>例文</th><th>ポイント</th></tr>
+      <tr><td>現在も続く習慣</td><td><div id="ex-l5-e1-tbl"></div></td><td>今も習慣は変わっていない</td></tr>
+      <tr><td>不変の真理</td><td><div id="ex-l5-e2-tbl"></div></td><td>過去・現在を通じて真実</td></tr>
+      <tr><td>ことわざ</td><td><div id="ex-l5-e3-tbl"></div></td><td>普遍的な真理</td></tr>
+      <tr><td>歴史的事実</td><td><div id="ex-l5-e4-tbl"></div></td><td>固有の過去の事実→過去形のまま</td></tr>
+    </table>
+  </div>
+  <div class="btn-row"><button class="btn primary" onclick="nav('quiz');setQuizFilter('l5')">📝 この節の練習問題へ</button></div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="p-quiz" class="page">
+  <div class="page-hd"><h2>📝 練習問題</h2>
+  <p>大学入試問題から厳選した4択問題です。<br><small>※ 出典表記は教材ファイル（時制100.docx）に記載されていた情報に基づきます。</small></p></div>
+
+  <div class="tabs" id="quiz-tabs"></div>
+  <div class="score-bar">
+    <div><div class="score-num" id="q-score">0 / 0</div><div class="score-label">正解 / 回答数</div></div>
+    <div><button class="btn sm" onclick="resetQuiz()">🔄 リセット</button></div>
+  </div>
+  <div id="quiz-area"></div>
+</div>
+
+<!-- ===== VOCAB ===== -->
+<div id="p-vocab" class="page">
+  <div class="page-hd"><h2>📖 保存した単語</h2>
+  <p>例文中の単語にカーソルを当て「保存」ボタンで追加できます。</p></div>
+  <div class="btn-row" style="margin-bottom:12px">
+    <button class="btn primary" onclick="nav('flashcard')">🃏 フラッシュカードで練習</button>
+    <button class="btn" onclick="nav('wordquiz')">🎯 4択クイズで練習</button>
+    <button class="btn danger" onclick="clearAllVocab()">🗑 全削除</button>
+  </div>
+  <div id="vocab-list-area"></div>
+</div>
+
+<!-- ===== FLASHCARD ===== -->
+<div id="p-flashcard" class="page">
+  <div class="page-hd"><h2>🃏 フラッシュカード</h2>
+  <p>カードをクリックして意味を確認しましょう。</p></div>
+  <div id="fc-area"></div>
+</div>
+
+<!-- ===== WORD QUIZ ===== -->
+<div id="p-wordquiz" class="page">
+  <div class="page-hd"><h2>🎯 単語クイズ</h2>
+  <p>英語→日本語 4択、日本語→英語 4択の2モードで練習できます。</p></div>
+  <div class="tabs">
+    <button class="tab on" id="wq-tab-en" onclick="setWQMode('en')">英語 → 日本語</button>
+    <button class="tab" id="wq-tab-ja" onclick="setWQMode('ja')">日本語 → 英語</button>
+  </div>
+  <div id="wq-area"></div>
+</div>
+
+</main>
+</div>
+
+<!-- TOOLTIP CONTAINER -->
+<div class="tooltip" id="main-tooltip">
+  <div class="tw" id="tt-word"></div>
+  <div class="tm" id="tt-mean"></div>
+  <div class="tt-btns">
+    <button class="tt-btn" id="tt-spk" onclick="speakTooltip()">🔊 発音</button>
+    <button class="tt-btn" id="tt-save" onclick="saveTooltipWord()">💾 保存</button>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// DATA
+// =====================================================
+const VOCAB_DB = {
+  // A-level (高頻度入試単語)
+  "belong":["belong","動","〔〜に〕属する、所属する","bi-lɔ́ŋ"],
+  "generally":["generally","副","一般に、たいてい","dʒén(ə)r(ə)li"],
+  "temperature":["temperature","名","温度、体温","témp(ə)rətʃər"],
+  "centigrade":["centigrade","形","摂氏の","séntiɡrèid"],
+  "arrive":["arrive","動","到着する","əráiv"],
+  "examination":["examination","名","試験、検査","iɡzæ̀mənéiʃ(ə)n"],
+  "message":["message","名","伝言、メッセージ","mésiʤ"],
+  "condition":["condition","名","条件、状態","kəndíʃ(ə)n"],
+  "unless":["unless","接","〜でなければ","ənlés"],
+  "until":["until","前接","〜するまで","əntíl"],
+  "already":["already","副","すでに、もう","ɔːlrédi"],
+  "yet":["yet","副","まだ（否定）、もう（疑問）","jét"],
+  "since":["since","前接","〜以来、〜から","síns"],
+  "experience":["experience","名動","経験（する）","ikspíəriəns"],
+  "continue":["continue","動","続ける、続く","kəntínjuː"],
+  "independence":["independence","名","独立","ìndipénd(ə)ns"],
+  "declare":["declare","動","宣言する","dikléər"],
+  "innocent":["innocent","形","無罪の、無実の","ín(ə)s(ə)nt"],
+  "adopt":["adopt","動","採用する、養子にする","ədɑ́pt"],
+  "launch":["launch","動","発射する、立ち上げる","lɔ́ːntʃ"],
+  "platform":["platform","名","（駅の）ホーム、台","plǽtfɔ̀ːrm"],
+  "drift":["drift","動","漂流する","dríft"],
+  "complain":["complain","動","不平を言う","kəmpléin"],
+  "quarrel":["quarrel","動名","喧嘩（する）","kwɔ́r(ə)l"],
+  "overtime":["overtime","名副","残業（で）","óuvərtàim"],
+  "regular":["regular","形名","正規の、定期的な","réɡjulər"],
+  "minister":["minister","名","大臣","mínis tər"],
+  "resemble":["resemble","動","〜に似ている","rizémb(ə)l"],
+  "possess":["possess","動","所有する","pəzés"],
+  "understand":["understand","動","理解する","ʌ̀ndərstǽnd"],
+};
+
+const UNITS = [
+  {id:'l1', name:'現在時制', desc:'習慣・真理・副詞節'},
+  {id:'l2', name:'未来表現', desc:'will/be going to/進行形'},
+  {id:'l3', name:'進行形', desc:'現在・過去・未来進行形'},
+  {id:'l4', name:'完了形', desc:'完了・継続・経験・過去完了'},
+  {id:'l5', name:'時制の一致', desc:'一致ルールと例外'},
+];
+
+const QUESTIONS = [
+  {tag:'l1', q:'On my way to school each day, I generally ( ) many dogs and cats.', ja:'毎日学校へ行く途中、私はたいていたくさんの犬や猫を見かける。', opts:['were seeing','am seeing','see','was seen'], ans:2, exp:'現在の習慣的動作 → 現在形。generally（一般的に）がヒント。', src:'〈明治大〉'},
+  {tag:'l1', q:'Water ( ) at a temperature of 100 degrees centigrade.', ja:'水は摂氏100度で沸騰する。', opts:['boils','is boiling','was boiling','used to boil'], ans:0, exp:'不変の真理 → 現在形。温度は変わらない事実。', src:'〈上智大〉'},
+  {tag:'l1', q:'Meg will call us when she ( ) at the station.', ja:'メグは駅に着いたら電話してくれるでしょう。', opts:['will arrive','arrived','arrives','is arriving'], ans:2, exp:'when 以下は時を表す副詞節 → 未来でも現在形 arrives。', src:''},
+  {tag:'l1', q:'I wonder when Jane ( ) next time.', ja:'ジェーンが次にいつ来るかわからない。', opts:['comes','will come','coming','had come'], ans:1, exp:'wonder when は「いつ来るかわからない」= 名詞節 → will を使う。', src:'〈国立病院機構埼玉〉'},
+  {tag:'l1', q:"I can't tell if it ( ) rain tomorrow.", ja:'明日雨が降るかどうかはわからない。', opts:['will','rains','rained','is'], ans:0, exp:'接続詞 if「〜かどうか」は名詞節 → will そのまま使える。', src:''},
+  {tag:'l1', q:'Wood ( ) on water, but metal ( ) .',ja:'木は水に浮くが金属は沈む。',opts:['floats / sinks','float / sink','is floating / is sinking','floated / sank'],ans:0,exp:'不変の真理 → 現在形。木と金属の性質。',src:'チャート式練習'},
+  {tag:'l2', q:'They ( ) at Narita tomorrow.', ja:'彼らは明日成田に着く予定です。', opts:['arrived','are arriving','is going to arrive','will be arrived'], ans:1, exp:'近い未来の個人的・確定的予定 → 現在進行形。will be arrived は受動態で誤り。', src:'〈東北学院大〉'},
+  {tag:'l2', q:'The examination ( ) next Monday.', ja:'試験は今度の月曜日に始まります。', opts:['will begin','begins','is beginning','has begun'], ans:1, exp:'公の行事の確定的な予定 → 現在形。チャート式 p.65 ♦56', src:''},
+  {tag:'l2', q:'The sun is ( ) to set in the west.', ja:'太陽がまさに西に沈もうとしている。', opts:['going','about','on the point','trying'], ans:1, exp:'be about to + 原形「今にも〜しようとしている」。', src:''},
+  {tag:'l3', q:'I ( ) my hair when the phone started ringing.', ja:'電話が鳴り始めた時、私は髪の毛を洗っていた。', opts:['wash','was washed','have been washing','was washing'], ans:3, exp:'過去のある時点で進行中の動作 → 過去進行形 was washing。', src:'〈関東学院大〉'},
+  {tag:'l3', q:'My brother ( ) his company\'s basketball team.', ja:'私の兄は会社のバスケットボールチームに所属しています。', opts:['is belonging','is belonging to','belongs to','belongs'], ans:2, exp:'belong「所属している」は継続的状態動詞 → 進行形不可。to が必要。', src:'〈桃山学院大〉'},
+  {tag:'l3', q:'Listen! I ( ) a funny noise outside.', ja:'ねえ聞いて！外で変な音が聞こえる。', opts:['hear','am hearing','have heard','was hearing'], ans:0, exp:'hear「聞こえる」は無意識的知覚動詞 → 進行形不可。', src:'〈高崎経済大〉'},
+  {tag:'l3', q:'The president ( ) on TV tomorrow evening.', ja:'大統領は明日の夕方テレビに出演しているでしょう。', opts:['will be appeared','has been appearing','could have appeared','will be appearing'], ans:3, exp:'未来のある時点での進行中の動作 → 未来進行形 will be appearing。will be appeared は誤り（受動）。', src:'〈獨協大〉'},
+  {tag:'l4', q:'"Are John and Mary still living in New York?" "No, they ( ) to Dallas."', ja:'つい最近ダラスに引っ越したばかりです。', opts:['are just moved','had just moved','have just moved','will just move'], ans:2, exp:'動作の「完了・結果」→ 現在完了形。just は現在完了と使うことが多い。', src:'〈センター試験〉'},
+  {tag:'l4', q:'I know all about that film because I ( ) it twice.', ja:'その映画は2回見たことがあるので詳しい。', opts:['am seeing','have been seeing','will be seeing','have seen'], ans:3, exp:'現在までの「経験」→ 現在完了形 have seen。twice（2回）は経験のキーワード。', src:'〈阪南大〉'},
+  {tag:'l4', q:'My wife and I ( ) each other since we were in high school.', ja:'妻と私は高校時代からお互いを知っている。', opts:['got to know','have been knowing','have known','know'], ans:2, exp:'現在完了「継続」。know は状態動詞なので進行形不可 → have known。', src:'〈慶應大〉'},
+  {tag:'l4', q:'The train ( ) when I reached the platform, so I didn\'t have to wait in the cold.', ja:'私がホームに着いた時には列車はすでに到着していたので、寒い中で待つ必要がなかった。', opts:['had already arrived','has already arrived','previously arrived','previously arrives'], ans:0, exp:'「私が着いた」より前に「列車が到着」→ 過去完了 had already arrived。', src:'〈センター試験〉'},
+  {tag:'l4', q:'Bob ( ) drifting in a small boat for two days before he was found.', ja:'ボブは発見される前に小さなボートで2日間漂流していた。', opts:['has been','is','had been','have been'], ans:2, exp:'過去のある時点までの動作の継続 → 過去完了進行形 had been doing。', src:'〈南山大〉'},
+  {tag:'l5', q:'She tells me that she wants to go shopping. → 過去形に変えると？', ja:'彼女は私に買い物に出かけたいと言っていました。', opts:['She told me that she wants to go shopping.','She told me that she wanted to go shopping.','She told me that she will want to go shopping.','She told me that she would want to go shopping.'], ans:1, exp:'時制の一致：主節を told（過去）にすると従属節も wanted（過去）にする。', src:''},
+  {tag:'l5', q:'My boss told me that failure ( ) success.', ja:'上司は「失敗は成功のもと」と言った。', opts:['teach','teaches','taught','would teach'], ans:1, exp:'ことわざは時制の一致を受けない → teaches（現在形のまま）。', src:''},
+  {tag:'l5', q:'He said that seeing ( ) believing.', ja:'彼は「百聞は一見にしかず」と言った。', opts:['was','had been','is','were'], ans:2, exp:'ことわざは時制の一致を受けない → is（現在形のまま）。', src:''},
+  {tag:'l5', q:'I learned that America ( ) independence from Great Britain in 1776.', ja:'私はアメリカが1776年にイギリスから独立宣言したと習いました。', opts:['declare','declared','have declared','had declared'], ans:1, exp:'過去の歴史的事実は時制の一致を受けない → declared（過去のまま）。', src:''},
+];
+
+// Example sentences with vocab annotation
+const EX_SENTENCES = {
+  'l1-1': {en:"I belong to the soccer team.", ja:"私はサッカーチームに入っています。", vocab:["belong"]},
+  'l1-1-tbl': {en:"I belong to the soccer team.", ja:"", vocab:["belong"]},
+  'l1-2': {en:"Tom goes to school by bicycle every morning.", ja:"トムは毎朝自転車で学校に行きます。", vocab:[]},
+  'l1-2-tbl': {en:"Tom goes to school by bicycle every morning.", ja:"", vocab:[]},
+  'l1-3': {en:"The earth moves around the sun.", ja:"地球は太陽の周りを回る。", vocab:[]},
+  'l1-3-tbl': {en:"The earth moves around the sun.", ja:"", vocab:[]},
+  'l1-4': {en:"If it rains tomorrow, we won't go there.", ja:"明日雨が降れば、私たちはそこへ行きません。", note:"✗ will rain", vocab:[]},
+  'l1-5': {en:"I'll give him your message when he comes.", ja:"彼が来たら伝言を伝えます。", note:"✗ will come", vocab:["message"]},
+  'l1-6': {en:"I don't know when he will come.", ja:"いつ彼が来るか知らない。（when = 名詞節）", vocab:[]},
+  'l1-7': {en:"I can't tell if it will rain tomorrow.", ja:"明日雨が降るかどうかはわからない。（if = 名詞節）", vocab:[]},
+  'exc-1': {en:"when he comes", ja:""},
+  'exc-2': {en:"if it rains", ja:""},
+  'exc-3': {en:"before it gets dark", ja:""},
+  'exc-4': {en:"after I finish lunch", ja:""},
+  'exc-5': {en:"until she comes", ja:""},
+  'exc-6': {en:"as soon as I know", ja:""},
+  'exc-7': {en:"unless it rains", ja:""},
+  'l2-1': {en:"The leaves will turn red in two or three weeks.", ja:"2〜3週間で葉が紅葉するでしょう。", vocab:[]},
+  'l2-2': {en:"All right, I will do it.", ja:"よし、私がやりましょう。", vocab:[]},
+  'l2-3': {en:"We are going to go camping next Sunday.", ja:"私たちは来週の日曜日にキャンプに行くつもりです。", vocab:[]},
+  'l2-4': {en:"Our flight leaves at 11:45.", ja:"私たちの飛行機は11:45に出発します。", vocab:[]},
+  'l2-5': {en:"I am leaving for Tokyo tomorrow morning.", ja:"私は明日の朝、東京へ出発します。", vocab:[]},
+  'l2-6': {en:"The train is about to leave.", ja:"列車はまさに出発しようとしている。", vocab:[]},
+  'l2-7': {en:"Will you pass me the salt?", ja:"塩を取ってくれませんか。", vocab:[]},
+  'l2-8': {en:"Shall I open the window?", ja:"窓を開けましょうか。", vocab:[]},
+  'l2-9': {en:"Shall we dance?", ja:"踊りませんか。", vocab:[]},
+  'l2-10': {en:"The door won't open.", ja:"そのドアはどうしても開かない。", vocab:[]},
+  'l2-11': {en:"Boys will be boys.", ja:"男の子は男の子（男の子ってそういうもの）。", vocab:[]},
+  'l3-1': {en:"She is talking to her friend on the phone.", ja:"彼女は今友達と電話で話し中です。", vocab:[]},
+  'l3-2': {en:"Tom was washing his car when I called on him.", ja:"私が訪ねたときトムは洗車していた。", vocab:[]},
+  'l3-3': {en:"This time next year, I will be living in the US.", ja:"来年の今頃、私はアメリカに住んでいるでしょう。", vocab:[]},
+  'l3-4': {en:"It's beginning to rain.", ja:"雨が降りかけている。（変化）", vocab:[]},
+  'l3-5': {en:"Greg is always complaining.", ja:"グレッグはいつも不満ばかり言う。（非難）", vocab:["complain"]},
+  'l3-6': {en:"The Prime Minister is leaving for the US tomorrow.", ja:"首相は明日アメリカへたつ予定です。（近い未来の予定）", vocab:["minister"]},
+  'l3-7': {en:"He is tasting the soup.", ja:"彼はスープの味見をしています。（意識的動作→進行形OK）", vocab:[]},
+  'l4-1': {en:"I have just finished my homework.", ja:"私はちょうど宿題を終えたところです。", vocab:[]},
+  'l4-2': {en:"I have lived in Kumamoto for ten years.", ja:"私は10年間ずっと熊本に住んでいます。", vocab:[]},
+  'l4-3': {en:"Have you ever been to China?", ja:"あなたは中国に行ったことがありますか。", vocab:[]},
+  'l4-4': {en:"She has already finished the work.", ja:"彼女はすでにその仕事を終えてしまっています。", vocab:[]},
+  'l4-5': {en:"Have you finished the work yet?", ja:"あなたはもうその仕事を終えましたか。", vocab:[]},
+  'l4-6': {en:"I have lived in Kumamoto for ten years.", ja:"私は10年間ずっと熊本に住んでいます。（for = 期間）", vocab:[]},
+  'l4-7': {en:"I have lived in Kumamoto since three years ago.", ja:"私は3年前からずっと熊本に住んでいます。（since = 過去の時点）", vocab:["since"]},
+  'l4-8': {en:"I have just been to the airport to see my friends off.", ja:"空港まで友達を見送りに行ってきたところです。", vocab:[]},
+  'l4-9': {en:"He has gone to Tokyo.", ja:"彼は東京に行ってしまった（今はいない）。", vocab:[]},
+  'l4-10': {en:"The train had already arrived when I reached the platform.", ja:"私がホームに着いた時には、列車はすでに到着していた。", vocab:["platform","arrive"]},
+  'l4-11': {en:"Bob had been drifting in a small boat for two days before he was found.", ja:"ボブは発見される前に2日間ボートで漂流していた。", vocab:["drift"]},
+  'l5-1a': {en:"I think he is angry.", ja:"私は彼が怒っていると思う。", vocab:[]},
+  'l5-1b': {en:"I thought he was angry.", ja:"私は彼が怒っていたと思った。", vocab:[]},
+  'l5-2a': {en:"I know he wants to be a baseball player.", ja:"彼が野球選手になりたいのを知っている。", vocab:[]},
+  'l5-2b': {en:"I knew he wanted to be a baseball player.", ja:"彼が野球選手になりたいのを知っていた。", vocab:[]},
+  'l5-3a': {en:"He says he has visited Kyoto.", ja:"彼は京都を訪れたことがあると言っている。", vocab:[]},
+  'l5-3b': {en:"He said he had visited Kyoto.", ja:"彼は京都を訪れたことがあると言っていた。", vocab:[]},
+  'l5-4a': {en:"I think he will come on time.", ja:"彼は時間どおりに来ると思う。", vocab:[]},
+  'l5-4b': {en:"I thought he would come on time.", ja:"彼は時間どおりに来ると思っていた。", vocab:[]},
+  'l5-e1': {en:"He said that he plays tennis every Sunday.", ja:"彼は毎週日曜日にテニスをすると言っていた。（今も続く習慣）", vocab:[]},
+  'l5-e1-tbl': {en:"He said that he plays tennis every Sunday.", ja:"", vocab:[]},
+  'l5-e2': {en:"We learned that the Earth goes around the Sun.", ja:"私たちは地球が太陽の周りを回ると学んだ。（不変の真理）", vocab:[]},
+  'l5-e2-tbl': {en:"We learned that the Earth goes around the Sun.", ja:"", vocab:[]},
+  'l5-e3': {en:"He said that time is money.", ja:"彼は「時は金なり」と言った。（ことわざ）", vocab:[]},
+  'l5-e3-tbl': {en:"He said that time is money.", ja:"", vocab:[]},
+  'l5-e4': {en:"I learned that America declared independence in 1776.", ja:"私はアメリカが1776年に独立宣言したと習った。（歴史的事実）", vocab:["declare","independence"]},
+  'l5-e4-tbl': {en:"I learned that America declared independence in 1776.", ja:"", vocab:["declare","independence"]},
+};
+
+// =====================================================
+// STATE
+// =====================================================
+let savedVocab = {};
+let unitRanks = {};
+let quizFilter = 'all';
+let quizAnswered = 0;
+let quizCorrect = 0;
+let fcIndex = 0;
+let fcFlipped = false;
+let wqMode = 'en';
+let wqAnswered = 0;
+let wqCorrect = 0;
+let activeTooltipWord = null;
+let ttsLang = 'en-US';
+let ttsRate = 0.9;
+
+// =====================================================
+// STORAGE (uses window.storage from artifact API)
+// =====================================================
+async function loadData() {
+  try {
+    const vr = await window.storage.get('savedVocab');
+    if(vr) savedVocab = JSON.parse(vr.value);
+  } catch(e) { savedVocab = {}; }
+  try {
+    const rr = await window.storage.get('unitRanks');
+    if(rr) unitRanks = JSON.parse(rr.value);
+  } catch(e) { unitRanks = {}; }
+}
+async function saveVocabStore() {
+  try { await window.storage.set('savedVocab', JSON.stringify(savedVocab)); } catch(e){}
+}
+async function saveRanksStore() {
+  try { await window.storage.set('unitRanks', JSON.stringify(unitRanks)); } catch(e){}
+}
+
+// =====================================================
+// TTS
+// =====================================================
+let utter = null;
+function speak(text, btn) {
+  if(!window.speechSynthesis) { alert('お使いのブラウザは音声合成に対応していません'); return; }
+  window.speechSynthesis.cancel();
+  utter = new SpeechSynthesisUtterance(text);
+  utter.lang = ttsLang;
+  utter.rate = parseFloat(ttsRate);
+  if(btn) {
+    btn.classList.add('playing');
+    utter.onend = () => btn.classList.remove('playing');
+    utter.onerror = () => btn.classList.remove('playing');
+  }
+  window.speechSynthesis.speak(utter);
+}
+function speakTooltip() {
+  if(activeTooltipWord) speak(activeTooltipWord);
+}
+
+// =====================================================
+// VOCAB TOOLTIP
+// =====================================================
+const tooltip = document.getElementById('main-tooltip');
+document.addEventListener('click', (e) => {
+  if(!tooltip.contains(e.target) && !e.target.classList.contains('vocab')) {
+    tooltip.classList.remove('show');
+    activeTooltipWord = null;
+  }
+});
+
+function showTooltip(el, word) {
+  const info = VOCAB_DB[word.toLowerCase()];
+  if(!info) return;
+  activeTooltipWord = word;
+  document.getElementById('tt-word').textContent = word;
+  document.getElementById('tt-mean').textContent = info[2];
+  const saveBtn = document.getElementById('tt-save');
+  if(savedVocab[word]) {
+    saveBtn.textContent = '✅ 保存済み';
+    saveBtn.className = 'tt-btn save-done';
+  } else {
+    saveBtn.textContent = '💾 保存';
+    saveBtn.className = 'tt-btn';
+  }
+  const rect = el.getBoundingClientRect();
+  tooltip.style.position = 'fixed';
+  tooltip.style.left = Math.min(rect.left, window.innerWidth - 260) + 'px';
+  tooltip.style.top = (rect.top - 90) + 'px';
+  tooltip.style.bottom = 'auto';
+  tooltip.classList.add('show');
+}
+
+function saveTooltipWord() {
+  if(!activeTooltipWord) return;
+  const info = VOCAB_DB[activeTooltipWord];
+  if(!info) return;
+  savedVocab[activeTooltipWord] = {word: info[0], pos: info[1], mean: info[2], pron: info[3]};
+  saveVocabStore();
+  updateVocabBadge();
+  document.getElementById('tt-save').textContent = '✅ 保存済み';
+  document.getElementById('tt-save').className = 'tt-btn save-done';
+}
+
+function updateVocabBadge() {
+  const cnt = Object.keys(savedVocab).length;
+  document.getElementById('vocab-badge').textContent = cnt;
+  document.getElementById('vocab-badge').style.display = cnt > 0 ? 'inline-block' : 'none';
+}
+
+// =====================================================
+// BUILD EXAMPLE BOXES
+// =====================================================
+function buildEx(id, containerEl) {
+  const d = EX_SENTENCES[id];
+  if(!d || !containerEl) return;
+  const box = document.createElement('div');
+  box.className = 'ex-box';
+
+  const spkBtn = document.createElement('button');
+  spkBtn.className = 'spk';
+  spkBtn.textContent = '🔊';
+  spkBtn.title = '読み上げ';
+  spkBtn.onclick = (e) => { e.stopPropagation(); speak(d.en, spkBtn); };
+
+  const textDiv = document.createElement('div');
+  textDiv.className = 'ex-text';
+
+  const enDiv = document.createElement('div');
+  enDiv.className = 'en';
+  enDiv.innerHTML = annotateVocab(d.en, d.vocab || []);
+  textDiv.appendChild(enDiv);
+
+  if(d.ja) {
+    const jaDiv = document.createElement('div');
+    jaDiv.className = 'ja';
+    jaDiv.textContent = d.ja;
+    textDiv.appendChild(jaDiv);
+  }
+  if(d.note) {
+    const noteDiv = document.createElement('div');
+    noteDiv.className = 'wrong';
+    noteDiv.textContent = d.note;
+    textDiv.appendChild(noteDiv);
+  }
+
+  box.appendChild(spkBtn);
+  box.appendChild(textDiv);
+  containerEl.appendChild(box);
+}
+
+function buildInlineEx(id, containerEl) {
+  const d = EX_SENTENCES[id];
+  if(!d || !containerEl) return;
+  const wrap = document.createElement('span');
+  wrap.style.cssText = 'display:flex;align-items:center;gap:6px';
+  const spkBtn = document.createElement('button');
+  spkBtn.className = 'spk';
+  spkBtn.textContent = '🔊';
+  spkBtn.onclick = (e) => { e.stopPropagation(); speak(d.en, spkBtn); };
+  const txt = document.createElement('span');
+  txt.className = 'en';
+  txt.style.fontSize = '12px';
+  txt.innerHTML = annotateVocab(d.en, d.vocab || []);
+  wrap.appendChild(spkBtn);
+  wrap.appendChild(txt);
+  containerEl.appendChild(wrap);
+}
+
+function annotateVocab(text, vocabList) {
+  let result = text;
+  // annotate known vocab words
+  const allKnown = Object.keys(VOCAB_DB);
+  allKnown.forEach(word => {
+    const re = new RegExp(`\\b(${word})\\b`, 'gi');
+    result = result.replace(re, (match) => {
+      const w = match.toLowerCase();
+      return `<span class="vocab-wrap"><button class="vocab" onclick="showTooltip(this,'${w}')">${match}</button></span>`;
+    });
+  });
+  return result;
+}
+
+function buildAllExamples() {
+  Object.keys(EX_SENTENCES).forEach(id => {
+    // Build container element ID from sentence key
+    // e.g. 'l1-1' → 'ex-l1-1', 'l1-1-tbl' → 'ex-l1-1-tbl', 'exc-1' → 'exc-1'
+    let elId;
+    if (id.startsWith('exc-')) {
+      elId = id;
+    } else {
+      elId = 'ex-' + id;
+    }
+    const container = document.getElementById(elId);
+    if (!container) return;
+    if (id.startsWith('exc-')) {
+      buildInlineEx(id, container);
+    } else if (id.endsWith('-tbl')) {
+      buildInlineEx(id, container);
+    } else {
+      buildEx(id, container);
+    }
+  });
+}
+
+// =====================================================
+// UNIT TABLE
+// =====================================================
+function buildUnitTable() {
+  const area = document.getElementById('unit-table');
+  if(!area) return;
+  area.innerHTML = '';
+  UNITS.forEach(u => {
+    const row = document.createElement('div');
+    row.className = 'unit-row';
+    const rank = unitRanks[u.id] || '';
+    row.innerHTML = `
+      <div class="unit-name"><strong>${u.name}</strong><br><span style="font-size:11px;color:#888">${u.desc}</span></div>
+      <button class="rank-btn A ${rank==='A'?'':'unset'}" id="rb-${u.id}-A" onclick="setRank('${u.id}','A')">A</button>
+      <button class="rank-btn B ${rank==='B'?'':'unset'}" id="rb-${u.id}-B" onclick="setRank('${u.id}','B')">B</button>
+      <button class="rank-btn C ${rank==='C'?'':'unset'}" id="rb-${u.id}-C" onclick="setRank('${u.id}','C')">C</button>
+      <button class="btn sm" onclick="nav('${u.id}')">学習する →</button>
+    `;
+    area.appendChild(row);
+    // apply current rank
+    if(rank) applyRankStyle(u.id, rank);
+  });
+}
+
+function setRank(unitId, rank) {
+  unitRanks[unitId] = rank;
+  saveRanksStore();
+  applyRankStyle(unitId, rank);
+}
+
+function applyRankStyle(unitId, rank) {
+  ['A','B','C'].forEach(r => {
+    const btn = document.getElementById(`rb-${unitId}-${r}`);
+    if(!btn) return;
+    btn.className = `rank-btn ${r} ${rank===r ? '' : 'unset'}`;
+  });
+}
+
+// =====================================================
+// QUIZ
+// =====================================================
+function buildQuizTabs() {
+  const tabs = document.getElementById('quiz-tabs');
+  if(!tabs) return;
+  tabs.innerHTML = '';
+  const filters = [{id:'all',label:'全問題'},...UNITS.map(u=>({id:u.id,label:u.name}))];
+  filters.forEach(f => {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (f.id===quizFilter?' on':'');
+    btn.textContent = f.label;
+    btn.onclick = () => { quizFilter = f.id; setQuizFilter(f.id); };
+    tabs.appendChild(btn);
+  });
+}
+
+function setQuizFilter(f) {
+  quizFilter = f;
+  document.querySelectorAll('#quiz-tabs .tab').forEach(t => {
+    t.classList.toggle('on', t.textContent === (f==='all'?'全問題': UNITS.find(u=>u.id===f)?.name));
+  });
+  quizAnswered = 0; quizCorrect = 0;
+  updateQuizScore();
+  renderQuiz();
+}
+
+function updateQuizScore() {
+  document.getElementById('q-score').textContent = `${quizCorrect} / ${quizAnswered}`;
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quiz-area');
+  if(!area) return;
+  area.innerHTML = '';
+  const qs = quizFilter==='all' ? QUESTIONS : QUESTIONS.filter(q=>q.tag===quizFilter);
+  qs.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qc-' + i;
+
+    const optHtml = q.opts.map((o, j) =>
+      `<button class="q-opt" id="qo-${i}-${j}" onclick="checkQ(${i},${j},${q.ans},'${escape(q.exp)}')">${['①','②','③','④'][j]} ${o}</button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="q-num">問 ${i+1} ${q.src ? '<span style="color:#bbb">'+q.src+'</span>':''}</div>
+      <div class="q-text">${q.q.replace(/\( \)/g,'<span style="color:var(--blue);font-weight:700">（　？　）</span>')}</div>
+      <div class="q-ja">${q.ja}</div>
+      <div class="q-opts">${optHtml}</div>
+      <div class="q-exp" id="qe-${i}"></div>
+    `;
+
+    // add speak button for question
+    const spkBtn = document.createElement('button');
+    spkBtn.className = 'spk';
+    spkBtn.style.cssText = 'float:right;margin-top:-2px';
+    spkBtn.textContent = '🔊';
+    spkBtn.onclick = () => speak(q.q, spkBtn);
+    card.querySelector('.q-text').prepend(spkBtn);
+
+    area.appendChild(card);
+  });
+}
+
+function checkQ(qi, selected, correct, expEncoded) {
+  const exp = unescape(expEncoded);
+  const qs = quizFilter==='all' ? QUESTIONS : QUESTIONS.filter(q=>q.tag===quizFilter);
+  for(let j=0;j<4;j++){const b=document.getElementById(`qo-${qi}-${j}`);if(b)b.disabled=true;}
+  const selBtn = document.getElementById(`qo-${qi}-${selected}`);
+  const corrBtn = document.getElementById(`qo-${qi}-${correct}`);
+  const card = document.getElementById('qc-' + qi);
+  const expDiv = document.getElementById('qe-' + qi);
+  quizAnswered++;
+  if(selected===correct){
+    quizCorrect++;
+    if(selBtn) selBtn.className='q-opt ok';
+    if(card) card.className='q-card correct';
+  } else {
+    if(selBtn) selBtn.className='q-opt ng';
+    if(corrBtn) corrBtn.className='q-opt show-ok';
+    if(card) card.className='q-card wrong';
+  }
+  if(expDiv){
+    const spkBtn = document.createElement('button');
+    spkBtn.className='spk';spkBtn.textContent='🔊';
+    spkBtn.onclick=()=>speak(qs[qi]?.opts[correct]||'',spkBtn);
+    expDiv.innerHTML = `<span>💡 ${exp}</span>`;
+    expDiv.prepend(spkBtn);
+    expDiv.className='q-exp show';
+  }
+  updateQuizScore();
+}
+
+function resetQuiz() {
+  quizAnswered=0; quizCorrect=0;
+  updateQuizScore();
+  renderQuiz();
+}
+
+// =====================================================
+// VOCAB PAGE
+// =====================================================
+function renderVocabPage() {
+  const area = document.getElementById('vocab-list-area');
+  if(!area) return;
+  const keys = Object.keys(savedVocab);
+  if(keys.length===0){
+    area.innerHTML = '<div class="empty"><div class="ei">📭</div><p>保存した単語はありません。<br>例文中の青い単語にカーソルを当てて保存してください。</p></div>';
+    return;
+  }
+  area.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'vocab-list';
+  keys.forEach(w => {
+    const v = savedVocab[w];
+    const c = document.createElement('div');
+    c.className = 'v-card';
+    c.innerHTML = `
+      <div class="ven">
+        <button class="spk" style="font-size:13px" onclick="speak('${w}',this)">🔊</button>
+        ${v.word}
+      </div>
+      <div class="vmn">${v.pos} ${v.mean}</div>
+      <div class="vbtns">
+        <button class="v-del" onclick="deleteVocab('${w}')">削除</button>
+      </div>
+    `;
+    grid.appendChild(c);
+  });
+  area.appendChild(grid);
+}
+
+function deleteVocab(word) {
+  delete savedVocab[word];
+  saveVocabStore();
+  updateVocabBadge();
+  renderVocabPage();
+}
+
+async function clearAllVocab() {
+  if(!confirm('全ての保存単語を削除しますか？')) return;
+  savedVocab = {};
+  saveVocabStore();
+  updateVocabBadge();
+  renderVocabPage();
+}
+
+// =====================================================
+// FLASHCARD
+// =====================================================
+function renderFlashcard() {
+  const area = document.getElementById('fc-area');
+  if(!area) return;
+  const keys = Object.keys(savedVocab);
+  if(keys.length===0){
+    area.innerHTML='<div class="empty"><div class="ei">🃏</div><p>単語を保存してからフラッシュカードを使いましょう。</p><button class="btn primary" onclick="nav(\'vocab\')">単語保存ページへ</button></div>';
+    return;
+  }
+  if(fcIndex>=keys.length) fcIndex=0;
+  const w = keys[fcIndex];
+  const v = savedVocab[w];
+  fcFlipped = false;
+  area.innerHTML = `
+    <div class="fc-progress">${fcIndex+1} / ${keys.length}</div>
+    <div class="fc-wrap">
+      <div class="fc" id="fc-card" onclick="flipFC()">
+        <div class="fc-front">
+          <div class="fc-word">${v.word}</div>
+          <div class="fc-hint">クリックして意味を確認</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-meaning">${v.mean}</div>
+          <div class="fc-en">${v.pos} [${v.pron||''}]</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="fc-btn" onclick="prevFC()">← 前へ</button>
+      <button class="fc-btn" onclick="speak('${w}',this)">🔊 発音</button>
+      <button class="fc-btn ok" onclick="markFCDone('${w}')">✓ 覚えた</button>
+      <button class="fc-btn" onclick="nextFC()">次へ →</button>
+    </div>
+    <div style="text-align:center;margin-top:8px">
+      <button class="btn sm danger" onclick="deleteVocab('${w}');renderFlashcard()">このカードを削除</button>
+    </div>
+  `;
+}
+
+function flipFC() {
+  const card = document.getElementById('fc-card');
+  if(!card) return;
+  fcFlipped = !fcFlipped;
+  card.classList.toggle('flipped', fcFlipped);
+}
+
+function nextFC() { fcIndex++; renderFlashcard(); }
+function prevFC() { fcIndex = Math.max(0, fcIndex-1); renderFlashcard(); }
+
+function markFCDone(word) {
+  deleteVocab(word);
+  renderFlashcard();
+}
+
+// =====================================================
+// WORD QUIZ
+// =====================================================
+function setWQMode(mode) {
+  wqMode = mode;
+  document.getElementById('wq-tab-en').classList.toggle('on', mode==='en');
+  document.getElementById('wq-tab-ja').classList.toggle('on', mode==='ja');
+  wqAnswered=0; wqCorrect=0;
+  renderWordQuiz();
+}
+
+function renderWordQuiz() {
+  const area = document.getElementById('wq-area');
+  if(!area) return;
+  const keys = Object.keys(savedVocab);
+  if(keys.length<4){
+    area.innerHTML='<div class="empty"><div class="ei">🎯</div><p>クイズには4語以上の単語が必要です。<br>例文から単語を保存してください。</p></div>';
+    return;
+  }
+  area.innerHTML='';
+  const scoreBar = document.createElement('div');
+  scoreBar.className='score-bar';
+  scoreBar.innerHTML=`<div><div class="score-num" id="wq-score">${wqCorrect}/${wqAnswered}</div><div class="score-label">正解/回答数</div></div><button class="btn sm" onclick="wqAnswered=0;wqCorrect=0;renderWordQuiz()">🔄 リセット</button>`;
+  area.appendChild(scoreBar);
+
+  // Shuffle keys
+  const shuffled = [...keys].sort(()=>Math.random()-.5);
+  shuffled.forEach((word, qi) => {
+    const v = savedVocab[word];
+    // pick 3 wrong answers
+    const others = keys.filter(k=>k!==word).sort(()=>Math.random()-.5).slice(0,3);
+    const opts = [...others, word].sort(()=>Math.random()-.5);
+    const correctIdx = opts.indexOf(word);
+
+    const card = document.createElement('div');
+    card.className='q-card';
+    card.id=`wqc-${qi}`;
+
+    const isEnMode = wqMode==='en';
+    const question = isEnMode ? word : v.mean;
+    const makeOpt = (k) => isEnMode ? savedVocab[k]?.mean||k : k;
+
+    card.innerHTML = `
+      <div class="q-num">問 ${qi+1}</div>
+      <div class="q-text" id="wqq-${qi}" style="display:flex;align-items:center;gap:8px">
+        <button class="spk" onclick="speak('${word}',this)">🔊</button>
+        <span>${question}</span>
+      </div>
+      <div class="q-opts">
+        ${opts.map((k,j)=>`<button class="q-opt" id="wqo-${qi}-${j}" onclick="checkWQ(${qi},${j},${correctIdx},'${word}')">${makeOpt(k)}</button>`).join('')}
+      </div>
+      <div class="q-exp" id="wqe-${qi}"></div>
+    `;
+    area.appendChild(card);
+  });
+}
+
+function checkWQ(qi, selected, correct, word) {
+  for(let j=0;j<4;j++){const b=document.getElementById(`wqo-${qi}-${j}`);if(b)b.disabled=true;}
+  const selBtn=document.getElementById(`wqo-${qi}-${selected}`);
+  const corrBtn=document.getElementById(`wqo-${qi}-${correct}`);
+  const card=document.getElementById(`wqc-${qi}`);
+  const expDiv=document.getElementById(`wqe-${qi}`);
+  wqAnswered++;
+  const v=savedVocab[word];
+  if(selected===correct){
+    wqCorrect++;
+    if(selBtn)selBtn.className='q-opt ok';
+    if(card)card.className='q-card correct';
+  } else {
+    if(selBtn)selBtn.className='q-opt ng';
+    if(corrBtn)corrBtn.className='q-opt show-ok';
+    if(card)card.className='q-card wrong';
+  }
+  if(expDiv){
+    expDiv.innerHTML=`💡 <strong>${word}</strong> — ${v?.mean||''} [${v?.pron||''}]`;
+    expDiv.className='q-exp show';
+  }
+  const scoreEl=document.getElementById('wq-score');
+  if(scoreEl)scoreEl.textContent=`${wqCorrect}/${wqAnswered}`;
+}
+
+// =====================================================
+// NAVIGATION
+// =====================================================
+function nav(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('on'));
+  const page = document.getElementById('p-'+id);
+  if(page) page.classList.add('active');
+  // find matching sidebar item
+  document.querySelectorAll('.sb-item').forEach(item => {
+    if(item.getAttribute('onclick')?.includes(`'${id}'`)) item.classList.add('on');
+  });
+
+  if(id==='vocab') renderVocabPage();
+  if(id==='flashcard') renderFlashcard();
+  if(id==='wordquiz') renderWordQuiz();
+  if(id==='quiz') { buildQuizTabs(); renderQuiz(); }
+  if(id==='overview') buildUnitTable();
+  tooltip.classList.remove('show');
+}
+
+// =====================================================
+// INIT
+// =====================================================
+async function init() {
+  await loadData();
+  buildAllExamples();
+  buildUnitTable();
+  buildQuizTabs();
+  renderQuiz();
+  updateVocabBadge();
+}
+
+// =====================================================
+// DRILL DATA (inline exercises for lesson 1)
+// =====================================================
+const DRILLS = {
+  'drill-1a': {
+    type: 'fill',
+    items: [
+      { ja:'毎日学校へ行く途中、私はたいてい犬や猫を見かける。', prefix:'On my way to school, I generally (', blank:'see', suffix:') many dogs and cats.', exp:'現在の習慣的動作 → 現在形。generally（一般的に）がヒント。', hint:'see' },
+      { ja:'水は摂氏100度で沸騰する。', prefix:'Water (', blank:'boils', suffix:') at 100 degrees centigrade.', exp:'不変の真理 → 現在形。3人称単数なので boils。', hint:'boils' },
+      { ja:'テイラー先生はこの学校で英語を教えておられます。', prefix:'Ms. Taylor (', blank:'teaches', suffix:') English at this school.', exp:'現在の反復的・習慣的動作 → 現在形。Ms. Taylor は3人称単数なので teaches。', hint:'teaches' },
+    ]
+  },
+  'drill-2a': {
+    type: 'fill',
+    items: [
+      { ja:'もし明日晴れるならば、私たちはキャンプに行きます。（if 以下は副詞節）', prefix:'If it (', blank:'is', suffix:') fine tomorrow, we will go camping.', exp:'if 以下は副詞節 → 未来でも現在形 is。✗ will be', hint:'is' },
+      { ja:'彼女は彼が来るまで待つつもりです。（till 以下は副詞節）', prefix:'She will wait him till he (', blank:'comes', suffix:').', exp:'till 以下は副詞節 → 未来でも現在形 comes。✗ will come', hint:'comes' },
+      { ja:'私は彼女が来るまでここで待とう。（until 以下は副詞節）', prefix:'I will wait here until she (', blank:'comes', suffix:').', exp:'until 以下は副詞節 → 現在形 comes。till と until は同じ意味。', hint:'comes' },
+      { ja:'彼はあなたの本を読んだときに返すでしょう。（when 以下は副詞節）', prefix:'He will return your book when he (', blank:'reads', suffix:') it.', exp:'when 以下は副詞節 → 現在形 reads。✗ will read', hint:'reads' },
+      { ja:'彼女が来たらすぐに始めよう。（as soon as 以下は副詞節）', prefix:'As soon as she (', blank:'comes', suffix:'), we will begin.', exp:'as soon as 以下は副詞節 → 現在形 comes。✗ will come', hint:'comes' },
+    ]
+  },
+  'drill-2b': {
+    type: 'reorder',
+    items: [
+      { ja:'彼は戻ってくるかどうかわからない。（if 以下は名詞節）', words:['I','wonder','if','he','will','come','back','comes'], answer:'I wonder if he will come back.', exp:'wonder if → 名詞節 → will を使う。comes は不要な語。' },
+      { ja:'彼女が来るかどうかはわかりません。（whether ＝ if 〜かどうか）', words:["I","don't","know","whether","she","will","come","comes"], answer:"I don't know whether she will come.", exp:'whether も名詞節 → will を使う。comes は不要な語。' },
+      { ja:'彼女が来たらすぐに始めよう。（as soon as 以下は副詞節）', words:['As','soon','as','she','comes','we','will','begin','come'], answer:'As soon as she comes, we will begin.', exp:'as soon as 以下は副詞節 → 現在形 comes。come は不要な語。' },
+      { ja:'彼が来たらあなたの伝言を伝えます。', words:["I'll",'give','your','message','when','he','comes','come'], answer:"I'll give your message when he comes.", exp:'when 以下は副詞節 → 現在形 comes。come は不要な語。' },
+    ]
+  },
+  'drill-3a': {
+    type: 'select',
+    items: [
+      { ja:'彼が来たらすぐに昼食にしましょう。', prefix:"Let's have lunch as soon as he (", opts:['come','will come','comes','came'], ans:2, suffix:').', exp:'as soon as 以下は副詞節 → 現在形 comes。〈熊本看護〉' },
+      { ja:'風がやんだ時に、ロケットは発射されるだろう。', prefix:'The rocket will be launched when the wind (', opts:['stops','will stop','is stopping','will be stopping'], ans:0, suffix:') blowing.', exp:'when 以下は副詞節 → 現在形 stops。〈東海大〉' },
+      { ja:'暗くなる前に帰った方がよい。', prefix:'You had better go home before it (', opts:['will get','gets','doesn\'t get','hasn\'t got'], ans:1, suffix:') dark.', exp:'before 以下は副詞節 → 現在形 gets。〈国立病院機構〉' },
+      { ja:'ジェーンが次回いつ来るかどうかわからない。', prefix:'I wonder when Jane (', opts:['comes','will come','coming','had come'], ans:1, suffix:') next time.', exp:'wonder when → 名詞節 → will come を使う。〈国立病院機構埼玉〉' },
+    ]
+  }
+};
+
+// =====================================================
+// DRILL RENDER & CHECK
+// =====================================================
+function buildDrills() {
+  Object.keys(DRILLS).forEach(id => {
+    const drill = DRILLS[id];
+    const container = document.getElementById(id.replace('drill-','d') + '-qs') ||
+                      document.querySelector(`#${id} .drill-q`) ||
+                      document.getElementById(id.split('-').slice(0,2).join('-').replace('drill-','d') + (id.split('-').slice(2)||[]).join('-') + '-qs');
+    // find by pattern
+    const qsId = id.replace('drill-','d').replace('-','') + '-qs';
+    const qsEl = document.getElementById(
+      id === 'drill-1a' ? 'd1a-qs' :
+      id === 'drill-2a' ? 'd2a-qs' :
+      id === 'drill-2b' ? 'd2b-qs' :
+      id === 'drill-3a' ? 'd3a-qs' : null
+    );
+    if(!qsEl) return;
+    renderDrill(id, qsEl, drill);
+  });
+}
+
+function renderDrill(drillId, container, drill) {
+  container.innerHTML = '';
+  drill.items.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'drill-item';
+    div.id = `${drillId}-item-${i}`;
+
+    if(drill.type === 'fill') {
+      div.innerHTML = `
+        <div class="d-ja"><span class="d-num">(${i+1})</span>${item.ja}</div>
+        <div class="d-en">
+          <button class="spk" onclick="speak('${(item.prefix+item.blank+item.suffix).replace(/'/g,"\\'")}',this)">🔊</button>
+          <span>${item.prefix}</span>
+          <input type="text" class="d-input" id="${drillId}-inp-${i}" placeholder="　　　" autocomplete="off">
+          <span>${item.suffix}</span>
+          <span class="d-hint" id="${drillId}-hint-${i}">正解: ${item.hint}</span>
+        </div>
+        <div class="d-exp" id="${drillId}-exp-${i}">💡 ${item.exp}</div>
+      `;
+    } else if(drill.type === 'reorder') {
+      const shuffled = [...item.words].sort(() => Math.random() - .5);
+      div.innerHTML = `
+        <div class="d-ja"><span class="d-num">(${i+1})</span>${item.ja}</div>
+        <div style="font-size:12px;color:#666;margin-bottom:4px">{ ${shuffled.join(' / ')} }</div>
+        <div class="d-en">
+          <button class="spk" onclick="speak('${item.answer.replace(/'/g,"\\'")}',this)">🔊</button>
+          <input type="text" class="d-input" id="${drillId}-inp-${i}" placeholder="並べ替えて入力" style="min-width:280px" autocomplete="off">
+        </div>
+        <div class="d-exp" id="${drillId}-exp-${i}">💡 ${item.exp}<br>正解: <strong>${item.answer}</strong></div>
+      `;
+    } else if(drill.type === 'select') {
+      const optsHtml = item.opts.map((o,j) => `<option value="${j}">${o}</option>`).join('');
+      div.innerHTML = `
+        <div class="d-ja"><span class="d-num">(${i+1})</span>${item.ja}</div>
+        <div class="d-en">
+          <button class="spk" onclick="speak('${(item.prefix+item.opts[item.ans]+item.suffix).replace(/'/g,"\\'")}',this)">🔊</button>
+          <span>${item.prefix}</span>
+          <select class="d-select" id="${drillId}-inp-${i}"><option value="">選択...</option>${optsHtml}</select>
+          <span>${item.suffix}</span>
+        </div>
+        <div class="d-exp" id="${drillId}-exp-${i}">💡 ${item.exp}<br>正解: <strong>${item.opts[item.ans]}</strong></div>
+      `;
+    }
+    container.appendChild(div);
+  });
+}
+
+function checkDrill(drillId) {
+  const drill = DRILLS[drillId];
+  if(!drill) return;
+  drill.items.forEach((item, i) => {
+    const inp = document.getElementById(`${drillId}-inp-${i}`);
+    const exp = document.getElementById(`${drillId}-exp-${i}`);
+    const hint = document.getElementById(`${drillId}-hint-${i}`);
+    if(!inp) return;
+
+    let isCorrect = false;
+    if(drill.type === 'fill') {
+      const val = inp.value.trim().toLowerCase();
+      const correct = item.blank.toLowerCase();
+      isCorrect = val === correct;
+      if(hint) { hint.classList.add('show'); }
+    } else if(drill.type === 'reorder') {
+      const val = inp.value.trim().replace(/\s+/g,' ');
+      const correct = item.answer.replace(/[.,]/g,'').toLowerCase();
+      const valClean = val.replace(/[.,]/g,'').toLowerCase();
+      isCorrect = valClean === correct;
+    } else if(drill.type === 'select') {
+      const val = parseInt(inp.value);
+      isCorrect = val === item.ans;
+    }
+
+    inp.className = (drill.type==='select'?'d-select':'d-input') + (isCorrect ? ' ok' : ' ng');
+    if(exp) exp.className = 'd-exp show';
+  });
+}
+
+function resetDrill(drillId) {
+  const drill = DRILLS[drillId];
+  if(!drill) return;
+  const qsEl = document.getElementById(
+    drillId === 'drill-1a' ? 'd1a-qs' :
+    drillId === 'drill-2a' ? 'd2a-qs' :
+    drillId === 'drill-2b' ? 'd2b-qs' :
+    drillId === 'drill-3a' ? 'd3a-qs' : null
+  );
+  if(qsEl) renderDrill(drillId, qsEl, drill);
+}
+
+init();
+buildDrills();
+</script>
+</body>
+</html>
